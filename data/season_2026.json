@@ -512,12 +512,12 @@
       "venue": "Lincoln Financial Field",
       "date": "2026-12-13",
       "division": false,
-      "result": "A",
+      "result": "L",
       "result_source": "espn",
-      "points_for": null,
-      "points_against": null,
+      "points_for": 0,
+      "points_against": 27,
       "points_source": "espn",
-      "weight": 0.4721,
+      "weight": 0.4743,
       "weight_source": "espn"
     },
     {
@@ -536,7 +536,7 @@
       "points_for": null,
       "points_against": null,
       "points_source": "espn",
-      "weight": 0.194,
+      "weight": 0.1141,
       "weight_source": "espn"
     },
     {
@@ -555,7 +555,7 @@
       "points_for": null,
       "points_against": null,
       "points_source": "espn",
-      "weight": 0.2542,
+      "weight": 0.1781,
       "weight_source": "espn"
     },
     {
@@ -574,7 +574,7 @@
       "points_for": null,
       "points_against": null,
       "points_source": "espn",
-      "weight": 0.0759,
+      "weight": 0.0366,
       "weight_source": "espn"
     },
     {
@@ -593,7 +593,7 @@
       "points_for": null,
       "points_against": null,
       "points_source": "espn",
-      "weight": 0.3351,
+      "weight": 0.252,
       "weight_source": "espn"
     }
   ],
@@ -4973,6 +4973,332 @@
           "kind": "remaining"
         }
       ]
+    },
+    {
+      "week": 14,
+      "taken_at": "2026-12-15T10:12:20",
+      "note": "",
+      "is_bye": false,
+      "remaining_outcomes": 16,
+      "weighted": {
+        "Amir": 0.0,
+        "Andy": 15.3,
+        "Buhduh": 0.0,
+        "Emer": 0.0,
+        "Hanan": 0.0,
+        "Jacob": 55.9,
+        "Jay": 0.0,
+        "Jen": 0.0,
+        "Marsha": 0.0,
+        "Nathan": 28.8,
+        "Pop": 0.0,
+        "Sarah": 0.0
+      },
+      "straight": {
+        "Amir": 0.0,
+        "Andy": 18.8,
+        "Buhduh": 0.0,
+        "Emer": 0.0,
+        "Hanan": 0.0,
+        "Jacob": 37.5,
+        "Jay": 0.0,
+        "Jen": 0.0,
+        "Marsha": 0.0,
+        "Nathan": 43.8,
+        "Pop": 0.0,
+        "Sarah": 0.0
+      },
+      "current_points": {
+        "Amir": 5,
+        "Andy": 7,
+        "Buhduh": 5,
+        "Emer": 7,
+        "Hanan": 6,
+        "Jacob": 7,
+        "Jay": 4,
+        "Jen": 5,
+        "Marsha": 4,
+        "Nathan": 8,
+        "Pop": 4,
+        "Sarah": 5
+      },
+      "deciding": {
+        "outright": 44.6,
+        "tb1": 2.0,
+        "tb2": 0.0,
+        "tb3": 53.5,
+        "split": 0.0
+      },
+      "points_mean": 322.2,
+      "points_sd": 24.6,
+      "results": [
+        "W",
+        "W",
+        "L",
+        "L",
+        "L",
+        "L",
+        "L",
+        "L",
+        "L",
+        "W",
+        "W",
+        "L",
+        "L",
+        "A",
+        "A",
+        "A",
+        "A"
+      ],
+      "points_for": [
+        24,
+        24,
+        7,
+        20,
+        17,
+        14,
+        21,
+        10,
+        11,
+        19,
+        39,
+        38,
+        0,
+        null,
+        null,
+        null,
+        null
+      ],
+      "weights": [
+        0.66,
+        0.6961,
+        0.6457,
+        0.36,
+        0.2623,
+        0.4221,
+        0.2787,
+        0.3449,
+        0.4696,
+        0.3617,
+        0.1765,
+        0.5933,
+        0.4743,
+        0.1141,
+        0.1781,
+        0.0366,
+        0.252
+      ],
+      "eliminated": [
+        "Amir",
+        "Buhduh",
+        "Emer",
+        "Hanan",
+        "Jay",
+        "Jen",
+        "Marsha",
+        "Pop",
+        "Sarah"
+      ],
+      "game": {
+        "index": 12,
+        "event_id": "401873114",
+        "label": "vs. Colts",
+        "opponent": "IND",
+        "opponent_name": "Colts",
+        "home": true,
+        "neutral_site": false,
+        "venue": "Lincoln Financial Field",
+        "division": false,
+        "result": "L",
+        "points_for": 0,
+        "points_against": 27
+      },
+      "counterfactual": {
+        "game_index": 12,
+        "label": "vs. Colts",
+        "actual": "L",
+        "hypothetical": "W",
+        "board": {
+          "Amir": 0.0,
+          "Andy": 15.3,
+          "Buhduh": 0.0,
+          "Emer": 0.0,
+          "Hanan": 0.0,
+          "Jacob": 55.9,
+          "Jay": 0.0,
+          "Jen": 0.0,
+          "Marsha": 0.0,
+          "Nathan": 28.8,
+          "Pop": 0.0,
+          "Sarah": 0.0
+        }
+      },
+      "counterfactual_eliminated": [
+        "Amir",
+        "Buhduh",
+        "Emer",
+        "Hanan",
+        "Jay",
+        "Jen",
+        "Marsha",
+        "Pop",
+        "Sarah"
+      ],
+      "leverage": [
+        {
+          "game_index": 0,
+          "nfl_week": 1,
+          "label": "vs. Commanders",
+          "short": "WSH",
+          "leverage": 0.0,
+          "result": "W",
+          "kind": "played"
+        },
+        {
+          "game_index": 1,
+          "nfl_week": 2,
+          "label": "@ Titans",
+          "short": "TEN",
+          "leverage": 0.0,
+          "result": "W",
+          "kind": "played"
+        },
+        {
+          "game_index": 2,
+          "nfl_week": 3,
+          "label": "@ Bears",
+          "short": "CHI",
+          "leverage": 0.0,
+          "result": "L",
+          "kind": "played"
+        },
+        {
+          "game_index": 3,
+          "nfl_week": 4,
+          "label": "vs. Rams",
+          "short": "LAR",
+          "leverage": 41.8,
+          "result": "L",
+          "kind": "played"
+        },
+        {
+          "game_index": 4,
+          "nfl_week": 5,
+          "label": "vs. Jaguars (London)",
+          "short": "JAX",
+          "leverage": 53.8,
+          "result": "L",
+          "kind": "played"
+        },
+        {
+          "game_index": 5,
+          "nfl_week": 6,
+          "label": "vs. Panthers",
+          "short": "CAR",
+          "leverage": 0.0,
+          "result": "L",
+          "kind": "played"
+        },
+        {
+          "game_index": 6,
+          "nfl_week": 7,
+          "label": "vs. Cowboys",
+          "short": "DAL",
+          "leverage": 41.4,
+          "result": "L",
+          "kind": "played"
+        },
+        {
+          "game_index": 7,
+          "nfl_week": 8,
+          "label": "@ Commanders",
+          "short": "WSH",
+          "leverage": 17.4,
+          "result": "L",
+          "kind": "played"
+        },
+        {
+          "game_index": 8,
+          "nfl_week": 9,
+          "label": "vs. Giants",
+          "short": "NYG",
+          "leverage": 0.0,
+          "result": "L",
+          "kind": "played"
+        },
+        {
+          "game_index": 9,
+          "nfl_week": 11,
+          "label": "vs. Steelers",
+          "short": "PIT",
+          "leverage": 0.0,
+          "result": "W",
+          "kind": "played"
+        },
+        {
+          "game_index": 10,
+          "nfl_week": 12,
+          "label": "@ Cowboys",
+          "short": "DAL",
+          "leverage": 73.3,
+          "result": "W",
+          "kind": "played"
+        },
+        {
+          "game_index": 11,
+          "nfl_week": 13,
+          "label": "@ Cardinals",
+          "short": "ARI",
+          "leverage": 0.0,
+          "result": "L",
+          "kind": "played"
+        },
+        {
+          "game_index": 12,
+          "nfl_week": 14,
+          "label": "vs. Colts",
+          "short": "IND",
+          "leverage": 0.0,
+          "result": "L",
+          "kind": "played"
+        },
+        {
+          "game_index": 13,
+          "nfl_week": 15,
+          "label": "vs. Seahawks",
+          "short": "SEA",
+          "leverage": 77.3,
+          "result": "",
+          "kind": "remaining"
+        },
+        {
+          "game_index": 14,
+          "nfl_week": 16,
+          "label": "vs. Texans",
+          "short": "HOU",
+          "leverage": 86.2,
+          "result": "",
+          "kind": "remaining"
+        },
+        {
+          "game_index": 15,
+          "nfl_week": 17,
+          "label": "@ 49ers",
+          "short": "SF",
+          "leverage": 38.7,
+          "result": "",
+          "kind": "remaining"
+        },
+        {
+          "game_index": 16,
+          "nfl_week": 18,
+          "label": "@ Giants",
+          "short": "NYG",
+          "leverage": 71.1,
+          "result": "",
+          "kind": "remaining"
+        }
+      ]
     }
   ],
   "sheet": {
@@ -4991,19 +5317,18 @@
     "points_model": "shrunk"
   },
   "created_at": "2026-09-02T22:02:30",
-  "updated_at": "2026-12-09T15:24:45",
+  "updated_at": "2026-12-15T10:12:20",
   "bye_weeks": [
     10
   ],
-  "last_refresh": "2026-12-09T15:24:45",
+  "last_refresh": "2026-12-15T10:12:20",
   "last_refresh_changes": [
-    "game 11 result A -> L",
-    "game 11 points None -> 38",
-    "game 11 weight 0.4685 -> 0.5933",
-    "game 12 weight 0.4132 -> 0.4721",
-    "game 13 weight 0.1955 -> 0.194",
-    "game 14 weight 0.2287 -> 0.2542",
-    "game 15 weight 0.0811 -> 0.0759",
-    "game 16 weight 0.3319 -> 0.3351"
+    "game 12 result A -> L",
+    "game 12 points None -> 0",
+    "game 12 weight 0.4721 -> 0.4743",
+    "game 13 weight 0.194 -> 0.1141",
+    "game 14 weight 0.2542 -> 0.1781",
+    "game 15 weight 0.0759 -> 0.0366",
+    "game 16 weight 0.3351 -> 0.252"
   ]
 }
