@@ -69,6 +69,20 @@ Two skills carry the detail. Read the relevant one before working:
 - Standard library only, system Python 3.9.
 - No em dashes or en dashes in generated prose. Write `--`. There is a test.
 
+## Standing rules
+
+- **Restart the dashboard server after any code change.** It is a launchd agent
+  that keeps old code in memory, and a stale one has already broken a CMS write:
+  `launchctl kickstart -k gui/501/com.fep.dashboard`.
+- **Run the week only after the last NFL game of that week.** ESPN's lines move
+  until then and a re-run is refused as drift. Do not propose a live preview of
+  an unrecorded week; Jacob declined it and uses What If.
+- **Jacob works by button, not by command.** A command the app tells Jacob to
+  copy is a gap to close. Build the button, with `cli.py` as the one
+  implementation underneath.
+- **This repo is public.** Framer reads `chart-data/` from it. No credentials,
+  private notes or unpublished newsletter drafts in a commit.
+
 ## Working with a human in the loop
 
 If `git status` shows changes you did not make, another session is active. Ask
