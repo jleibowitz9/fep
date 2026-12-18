@@ -63,6 +63,7 @@ type Props = {
     muted?: string
     grid?: string
     padding?: number
+    thinFrom?: number
     style?: React.CSSProperties
 }
 
@@ -85,6 +86,7 @@ export default function FEPChart({
     muted = "#7f9c96",
     grid = "#12463f",
     padding = 0,
+    thinFrom = 10,
     style,
 }: Props) {
 
@@ -160,7 +162,6 @@ export default function FEPChart({
 
     const geo = useMemo(() => {
         if (!data) return null
-        const left = 36
         // No end labels, so the plot gets the width. Narrow keeps enough
         // for half of a "W10" label centred on the final tick.
         const right = narrow ? 16 : 14
@@ -176,6 +177,8 @@ export default function FEPChart({
         // Round up to the next 5% and stop. No decorative headroom: a week
         // topping out at 36.6 draws to 40, not 50.
         const ceil = Math.max(5, Math.ceil(maxV / 5) * 5)
+        // Room for the widest y label: "100%" once a champion is crowned.
+        const left = ceil >= 100 ? 44 : 36
         // The largest round step that divides the ceiling EXACTLY and still
         // leaves at least three bands. Exact division matters: with a ceiling
         // of 35 and a step of 10 the top gridline lands on 30 and the axis
@@ -186,6 +189,18 @@ export default function FEPChart({
         }
         const n = data.weeks.length
 
+        // How many weeks apart the x-axis labels and result badges are.
+        // Every week until `thinFrom`, every other week from then on: that
+        // is the editor's call, set in the properties panel. Underneath it
+        // a measured floor: the widest label ("W17") plus a gap is about 2.7
+        // times the font size, and labels are never drawn closer than that
+        // fits in the space between ticks, so they cannot overlap on a frame
+        // narrower than the editor had in mind.
+        const chosen = data.week >= thinFrom ? 2 : 1
+        const slot = (W - left - right) / Math.max(1, n - 1)
+        const fits = Math.max(1, Math.ceil((axisFont * 2.7) / slot))
+        const every = Math.max(chosen, fits)
+
         return {
             left,
             right,
@@ -193,11 +208,12 @@ export default function FEPChart({
             bottom,
             ceil,
             step,
+            every,
             x: (i: number) =>
                 left + (W - left - right) * (n === 1 ? 0.5 : i / (n - 1)),
             y: (v: number) => top + (H - top - bottom) * (1 - v / ceil),
         }
-    }, [data, narrow, W, H, showResults])
+    }, [data, narrow, W, H, axisFont, showResults, thinFrom])
 
     // Trim trailing zeros so an eliminated line terminates instead of crawling.
     const drawn = useMemo(() => {
@@ -291,10 +307,11 @@ export default function FEPChart({
         setTip(null)
     }
 
-    const every = narrow ? (n > 10 ? 3 : 2) : 1
-    // Which weeks get an axis label and a result badge. The final week always
-    // does; on a phone the rest are sampled, and a sampled week sitting right
-    // next to the final one is dropped so "W9" never collides with "W10".
+    const every = geo.every
+    // Which weeks get an axis label and a result badge. All of them while
+    // `every` is 1. Otherwise the final week always does, the rest are
+    // sampled from P at that spacing, and a sampled week sitting too close
+    // to the final one is dropped so "W9" never collides with "W10".
     const labelled = (i: number) =>
         i === lastIndex || (i % every === 0 && lastIndex - i >= every)
 
@@ -688,6 +705,19 @@ addPropertyControls(FEPChart, {
         title: "W/L strip",
         defaultValue: true,
         description: "Show each week's actual game result under the axis.",
+    },
+    thinFrom: {
+        type: ControlType.Number,
+        title: "Every other week from",
+        defaultValue: 10,
+        min: 1,
+        max: 19,
+        step: 1,
+        displayStepper: true,
+        description:
+            "The week at which the x-axis stops labelling every week and " +
+            "shows every other week instead. Set to 19 to always show every " +
+            "week. Labels still thin out on a frame too narrow to fit them.",
     },
     padding: {
         type: ControlType.Number,

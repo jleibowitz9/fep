@@ -73,6 +73,7 @@ numbers.
 | **Data base URL** | Set once. The folder holding the year folders. |
 | **Title** | On by default, auto-generated. Override with Custom title. |
 | **W/L strip** | The green/red result badges under the axis. |
+| **Every other week from** | The week at which the x-axis labels and badges switch from every week to every other week. 10 by default; 19 means never. A frame too narrow to fit the labels still thins them. |
 | **Padding** | Space inside the card. 0 by default, since the page section already pads it. Any non-zero value also rounds the corners. |
 | **Background / Text / Muted / Grid** | Colours, defaulted to the Eagles palette. |
 
@@ -94,6 +95,11 @@ numbers.
 - **The SVG is drawn at the container's real pixel width**, not a fixed 760
   viewBox scaled to fit. Axis labels and W/L badges render at their stated
   size on a phone (12px below 520px) instead of being shrunk to under half.
+- **X-axis labels show every week until the week you choose**, then every
+  other week (the **Every other week from** property). A measured floor sits
+  underneath: if the gap between ticks is narrower than a label, the axis thins
+  further regardless. When sampling, it always keeps the final week and drops a
+  sampled week that would sit on top of it.
 
 ## Fallback
 
