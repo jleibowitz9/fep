@@ -1,4 +1,4 @@
-# Handoff, 2026-12-16
+# Handoff, 2026-12-16 (updated 12-18)
 
 Read `CLAUDE.md` first, then the `fep-dev` and `fep-week` skills in
 `.claude/skills/`. This note covers only what they do not. It was rebuilt from
@@ -14,17 +14,16 @@ Jacob can run by button, with published weeks frozen.
 
 ## Current state
 
-**Works.** Weeks 0 to 14 are recorded and pushed (`main` @ `d99df94`). The Apps
+**Works.** Weeks 0 to 14 are recorded and pushed (`main` @ `d32b6a7`). The Apps
 Script deployment is reachable and current (`2026.10.15-a`, checked 12-16).
 The dashboard server is running and no code has changed since it started.
 Board: Jacob 55.9, Nathan 28.8, Andy 15.3; the other nine are out. Left:
 Seahawks 12-19, Texans 12-25, @ 49ers 01-04, @ Giants 01-10.
 
 **Half done: in the working tree on Jacob's Mac only, not on any branch.**
-- `framer/FEPChart.tsx` and `framer/README.md`: a "Every other week from"
-  control (`thinFrom`, default 10), a measured minimum label spacing, and a
-  wider axis so "100%" does not clip. Jacob asked for it on 10-15 and it was
-  checked at phone width. Never committed.
+- `framer/Scrollbar.tsx` and `framer/README-overrides.md`: edited on 12-17 by
+  another session (carousel centring and a scrollbar fix, said to be live in
+  Framer). Uncommitted. Ask Jacob before committing.
 - `newsletters/week-12/editorial/`: Week 12 newsletter draft, charts and fact
   check notes. Untracked. Ask before committing: the repo is public.
 
@@ -80,9 +79,10 @@ not built; the restart rule in `CLAUDE.md` is the workaround.
 
 ## Next 3 steps
 
-1. Ask Jacob to OK the `framer/` changes, commit those two files to `main`,
-   push with `scripts/fep-push.command`, and have Jacob paste `FEPChart.tsx` into
-   Framer.
+1. Have Jacob paste `framer/FEPChart.tsx` into Framer. Its "Every other week
+   from" control was committed and pushed on 12-18 (`d32b6a7`), but the site
+   only changes when the file is pasted. Then ask about the two uncommitted
+   `framer/` files above.
 2. Fix the three tests: have the first compare against rules-based elimination
    rather than rounded odds, and give the other two a game forced to unplayed
    in their temporary season. Run the whole suite.
