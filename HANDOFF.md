@@ -14,7 +14,7 @@ Jacob can run by button, with published weeks frozen.
 
 ## Current state
 
-**Works.** Weeks 0 to 14 are recorded and pushed (`main` @ `d32b6a7`). The Apps
+**Works.** Weeks 0 to 14 are recorded and pushed (`main` @ `b521e83`). The Apps
 Script deployment is reachable and current (`2026.10.15-a`, checked 12-16).
 The dashboard server is running and no code has changed since it started.
 Board: Jacob 55.9, Nathan 28.8, Andy 15.3; the other nine are out. Left:
@@ -27,15 +27,11 @@ Seahawks 12-19, Texans 12-25, @ 49ers 01-04, @ Giants 01-10.
 - `newsletters/week-12/editorial/`: Week 12 newsletter draft, charts and fact
   check notes. Untracked. Ask before committing: the repo is public.
 
-**Broken: 3 tests of 450** (the 80 Apps Script tests pass). All in
-`tests/test_review_fixes.py`, and all are tests the season outgrew, not model
-bugs:
-- `test_every_real_snapshot_agrees_with_both_readings` assumes 0.0% means
-  eliminated. In Week 4 Marsha showed 0.0 but was still alive; she went out in
-  Week 5. The snapshot is right. Do not "correct" it.
-- `test_a_score_on_an_unplayed_game_is_refused_by_the_engine` and
-  `test_clearing_a_result_cannot_orphan_a_pinned_score` use game 3 as an
-  unplayed game. It has been played.
+**Tests.** All 450 pass, and the 80 Apps Script ones. Three had gone stale
+with the season and were fixed on 12-18 (`b521e83`). The lesson: a test must
+not rely on a real game being unplayed or on 0.0% meaning eliminated. In Week
+4 Marsha showed 0.0 and was still alive. That snapshot is right; do not
+"correct" it.
 
 **Known gap.** The server does not notice when its own code is stale. That
 broke the Week 6 Sheet write (repaired in `9e47e1b`). A guard was proposed and
@@ -80,16 +76,14 @@ not built; the restart rule in `CLAUDE.md` is the workaround.
 ## Next 3 steps
 
 1. Have Jacob paste `framer/FEPChart.tsx` into Framer. Its "Every other week
-   from" control was committed and pushed on 12-18 (`d32b6a7`), but the site
-   only changes when the file is pasted. Then ask about the two uncommitted
-   `framer/` files above.
-2. Fix the three tests: have the first compare against rules-based elimination
-   rather than rounded odds, and give the other two a game forced to unplayed
-   in their temporary season. Run the whole suite.
-3. After the last Week 15 game (Seahawks are Saturday 12-19; wait for the
+   from" control is on `main` (`d32b6a7`), but the site only changes when the
+   file is pasted.
+2. After the last Week 15 game (Seahawks are Saturday 12-19; wait for the
    whole NFL week), run the week from the FEP icon, check the board, then
    press **Write the tables**. That also settles question 1: rows already on
    the Sheet report as unchanged.
+3. Settle the uncommitted files with Jacob: commit `framer/Scrollbar.tsx` and
+   `framer/README-overrides.md` if that work is finished, and decide question 3.
 
 ## What it depends on
 
