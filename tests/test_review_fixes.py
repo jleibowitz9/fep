@@ -1150,14 +1150,24 @@ class TestEliminationIsAboutRules(unittest.TestCase):
         self.assertNotIn("Second", board.eliminated())
         self.assertIn("Other", board.eliminated())
 
-    def test_every_real_snapshot_agrees_with_both_readings(self):
-        # The fix must not move a single row that has already been published.
+    def test_every_real_snapshot_records_the_rulebooks_answer(self):
+        # The fix must not move a single row that has already been published,
+        # so every recorded week is replayed and asked who the rules say is out.
+        #
+        # This used to compare the record with the rounded board, which held
+        # only until the season produced the case the fix exists for: in 2026
+        # week 4 Marsha showed 0.0% and still had a path, and went out a week
+        # later. The rounded board may list more names than the record, never
+        # fewer.
         for year in (2025, 2026):
             season = season_mod.load(year)
             for snapshot in season.get("snapshots") or []:
-                rounded = sorted(n for n, v in snapshot["weighted"].items() if v == 0)
-                self.assertEqual(sorted(snapshot.get("eliminated") or []), rounded,
-                                 "{} week {}".format(year, snapshot["week"]))
+                where = "{} week {}".format(year, snapshot["week"])
+                recorded = sorted(snapshot.get("eliminated") or [])
+                board = season_mod.run(season, through_week=snapshot["week"])
+                self.assertEqual(recorded, sorted(board.eliminated()), where)
+                for name in recorded:
+                    self.assertEqual(snapshot["weighted"][name], 0, where)
 
 
 class TestUnplayedWeekIsNotFrozen(unittest.TestCase):
@@ -1300,6 +1310,30 @@ class _TempSeason(unittest.TestCase):
     def _game(self, index):
         return next(g for g in season_mod.load(2026)["games"] if g["index"] == index)
 
+    # The season's last game. Rewinding it leaves every earlier result alone.
+    LAST = 16
+
+    def _unplay(self, index):
+        """Put a game back to unplayed in the scratch season, and in ESPN's eyes.
+
+        A test that needs a game with no result cannot name a real one: the
+        season plays them. Game 3 was unplayed when these tests were written
+        and they failed once it kicked off. Returns the ESPN pull to hand to
+        `_espn_returning`, so that clearing an override finds the same answer.
+        """
+        path = os.path.join(self.dir, os.path.basename(season_mod.path_for(2026)))
+        with open(path) as fh:
+            season = json.load(fh)
+        game = next(g for g in season["games"] if g["index"] == index)
+        game.update(result=engine.UNPLAYED, points_for=None, points_against=None,
+                    result_source="espn", points_source="espn")
+        with open(path, "w") as fh:
+            json.dump(season, fh)
+        pulled = copy.deepcopy(espn.fetch_season(2026, refresh=False))
+        fresh = next(g for g in pulled["games"] if g["event_id"] == game["event_id"])
+        fresh.update(result=engine.UNPLAYED, points_for=None, points_against=None)
+        return pulled
+
 
 class TestOverrideHasAPath(_TempSeason):
     """`cli.py override` is the command the runbook always described."""
@@ -1340,17 +1374,19 @@ class TestOverrideHasAPath(_TempSeason):
 
     def test_clearing_a_result_cannot_orphan_a_pinned_score(self):
         cli = self._cli()
-        cli.COMMANDS["override"](["3", "result", "W"])
-        cli.COMMANDS["override"](["3", "points", "27"])
-        with self.assertRaises(SystemExit) as caught:
-            cli.COMMANDS["override"](["3", "result", "--clear"])
-        self.assertIn("Clear the points", str(caught.exception))
-        game = self._game(3)
-        self.assertEqual((game["result"], game["result_source"]), ("W", "manual"))
-        cli.COMMANDS["override"](["3", "points", "--clear"])
-        cli.COMMANDS["override"](["3", "result", "--clear"])
-        game = self._game(3)
-        self.assertEqual((game["result"], game["points_for"]), (engine.UNPLAYED, None))
+        game = str(self.LAST)
+        with _espn_returning(self._unplay(self.LAST)):
+            cli.COMMANDS["override"]([game, "result", "W"])
+            cli.COMMANDS["override"]([game, "points", "27"])
+            with self.assertRaises(SystemExit) as caught:
+                cli.COMMANDS["override"]([game, "result", "--clear"])
+            self.assertIn("Clear the points", str(caught.exception))
+            stored = self._game(self.LAST)
+            self.assertEqual((stored["result"], stored["result_source"]), ("W", "manual"))
+            cli.COMMANDS["override"]([game, "points", "--clear"])
+            cli.COMMANDS["override"]([game, "result", "--clear"])
+        stored = self._game(self.LAST)
+        self.assertEqual((stored["result"], stored["points_for"]), (engine.UNPLAYED, None))
 
     def test_a_bare_decimal_above_one_is_refused_not_guessed(self):
         cli = self._cli()
@@ -1362,8 +1398,10 @@ class TestOverrideHasAPath(_TempSeason):
 
     def test_a_score_on_an_unplayed_game_is_refused_by_the_engine(self):
         cli = self._cli()
+        self._unplay(self.LAST)
         with self.assertRaises(engine.SeasonError):
-            cli.COMMANDS["override"](["3", "points", "24"])
+            cli.COMMANDS["override"]([str(self.LAST), "points", "24"])
+        self.assertIsNone(self._game(self.LAST)["points_for"])
 
 
 class TestWhatIfStacks(_TempSeason):
